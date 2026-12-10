@@ -85,6 +85,8 @@ def decide(line):
         view[1] = k * asl + view[1] * (1.0 - asl)
     if view[2]:
         # Holding: stop-loss first, then the trend turning down.
+        # The stop-loss is checked before the trend flip, because a
+        # sharp drop can hurt more than a slow trend change.
         if view[4] is not None and k < view[4] * (1.0 - STOP_LOSS):
             view[3] = ("sell", t)
             return {"action": "sell", "pct": SELL_PCT}
